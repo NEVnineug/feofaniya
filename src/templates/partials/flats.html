@@ -1,0 +1,33 @@
+<div class="flats-toolbar reveal">
+  <div class="filter" data-filter="#flats-list-{{ flats_uid|default('a') }}" role="group" aria-label="Фільтр планувань">
+    <button type="button" data-value="all" aria-pressed="true">Всі планування</button>
+    <button type="button" data-value="1" aria-pressed="false">1-кімнатні</button>
+    <button type="button" data-value="2" aria-pressed="false">2-кімнатні</button>
+    <button type="button" data-value="level" aria-pressed="false">2-рівневі</button>
+  </div>
+  <p class="price-pill">Ціна квартири <b>від 54 900 грн/м²</b> <span class="small">дійсна до 21.12.2026</span></p>
+</div>
+<p class="swipe-hint">{{ m.icon('arrow') }} Гортайте, щоб переглянути всі планування</p>
+<div class="flats" id="flats-list-{{ flats_uid|default('a') }}">
+  {% for f in flats %}
+  <article class="flat reveal{% if loop.index0 % 3 == 1 %} reveal-d1{% elif loop.index0 % 3 == 2 %} reveal-d2{% endif %}" data-cat="{{ f.cat }}">
+    <div class="flat__head">
+      <h3 class="flat__type">Тип {{ f.type }}<small>{{ f.kind }}</small></h3>
+      <p class="flat__area">{{ f.area }} м²<small>загальна площа</small></p>
+    </div>
+    <a class="flat__plan" href="{{ root }}assets/img/plans/{{ f.img }}.webp" data-lightbox="plans-{{ flats_uid|default('a') }}" data-plan data-alt="Планування квартири типу {{ f.type }}, {{ f.area }} м²">
+      <img src="{{ root }}assets/img/plans/{{ f.img }}.webp" alt="Планування квартири типу {{ f.type }}, {{ f.area }} м²" width="{{ manifest['plan-' ~ f.img][0][1] }}" height="{{ manifest['plan-' ~ f.img][0][2] }}" loading="lazy" decoding="async">
+      <span class="flat__zoom" aria-hidden="true">{{ m.icon('zoom') }}</span>
+    </a>
+    <div class="flat__body">
+      <p class="flat__offer">{{ f.offer }}</p>
+      <div class="flat__tags">{% for t in f.tags %}<span>{{ t }}</span>{% endfor %}</div>
+      <button class="btn btn--navy btn--block" type="button" data-modal="lead" data-title="Квартира типу {{ f.type }}, {{ f.area }} м²" data-text="Залиште номер — менеджер повідомить актуальну ціну, наявність на поверхах та умови оплати для цього планування." data-subject="Планування {{ f.type }} ({{ f.area }} м²)">Дізнатися ціну</button>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+<div class="flats-cta reveal">
+  <p>Не знайшли своє планування?<span>За 15 хвилин підберемо 3–4 варіанти квартир з найвигіднішими умовами придбання.</span></p>
+  <button class="btn" type="button" data-modal="quiz">Підібрати квартиру {{ m.icon('arrow') }}</button>
+</div>

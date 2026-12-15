@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+{{ m.page_hero('Політика cookies', '', [('Політика cookies', None)]) }}
+<section class="section">
+  <div class="container"><div class="prose">{{ cookies|safe }}</div></div>
+</section>
+{% endblock %}

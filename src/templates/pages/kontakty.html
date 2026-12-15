@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+{{ m.page_hero('Контакти', 'Чекаємо на вас у центральному відділі продажу. Зателефонуйте, щоб узгодити час візиту або огляду комплексу.', [('Контакти', None)], 'complex-street', 'та відділ продажу') }}
+<section class="section section--sand">
+  <div class="container contact__grid">
+    <div class="reveal">
+      <div class="pay" style="grid-template-columns:1fr 1fr">
+        <div class="pay__item"><span class="pay__icon">{{ m.icon('phone') }}</span><h2 class="pay__title">Телефони</h2><p><a href="tel:{{ site.phone_tel }}" class="h3" style="color:var(--navy)">{{ site.phone }}</a><br><a href="tel:{{ site.phone2_tel }}">{{ site.phone2 }}</a></p></div>
+        <div class="pay__item"><span class="pay__icon">{{ m.icon('mail') }}</span><h2 class="pay__title">Email</h2><p><a href="mailto:{{ site.email }}" style="word-break:break-all">{{ site.email }}</a></p></div>
+        <div class="pay__item"><span class="pay__icon">{{ m.icon('home') }}</span><h2 class="pay__title">Центральний відділ продажу</h2><p>{{ site.sales_address }}</p><a class="link-arrow" href="https://www.google.com/maps/search/?api=1&query={{ 'м. Київ, вул. Метрологічна, 19а'|urlencode }}" target="_blank" rel="noopener">Маршрут {{ m.icon('arrow-ne') }}</a></div>
+        <div class="pay__item"><span class="pay__icon">{{ m.icon('pin') }}</span><h2 class="pay__title">Адреса комплексу</h2><p>{{ site.address }}</p><a class="link-arrow" href="{{ site.maps_link }}" target="_blank" rel="noopener">Маршрут {{ m.icon('arrow-ne') }}</a></div>
+        <div class="pay__item" style="grid-column:1/-1"><span class="pay__icon">{{ m.icon('clock') }}</span><h2 class="pay__title">Графік роботи</h2><p>Пн–Пт: 9:00–18:00 · Сб–Нд: 10:00–17:00</p></div>
+      </div>
+      <div class="socials" style="margin-top:24px">
+        <a href="{{ site.instagram }}" target="_blank" rel="noopener" aria-label="Instagram" style="border-color:var(--line-strong)">{{ m.icon('instagram') }}</a>
+        <a href="{{ site.facebook }}" target="_blank" rel="noopener" aria-label="Facebook" style="border-color:var(--line-strong)">{{ m.icon('facebook') }}</a>
+      </div>
+    </div>
+    <div class="form-card reveal reveal-d1">
+      <h2 class="form-card__title">Заплануйте візит</h2>
+      <p class="form-card__text">За 15 хвилин підберемо 3–4 варіанти квартир з найвигіднішими умовами придбання.</p>
+      {{ m.lead_form('contacts-page', 'Запис на візит (сторінка контактів)', 'Записатися на візит', uid='kc', email=True) }}
+    </div>
+  </div>
+</section>
+<div class="map" data-map="https://maps.google.com/maps?q=50.3543894,30.4847254&z=15&output=embed&hl=uk" data-map-title="ЖК Феофанія City на карті">
+  <div class="map__placeholder"><p class="h4">{{ site.address }}</p><button class="btn btn--navy btn--sm" type="button">Показати карту</button></div>
+</div>
+{% endblock %}

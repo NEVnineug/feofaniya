@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+<section class="notfound on-dark">
+  <div class="container">
+    <p class="eyebrow">Помилка 404</p>
+    <h1 class="h-display" style="margin:24px 0">Сторінку <span class="accent">не знайдено</span></h1>
+    <p class="lead" style="max-width:560px">Можливо, її було переміщено. Поверніться на головну або оберіть квартиру — ми допоможемо з підбором.</p>
+    <div class="hero__ctas"><a class="btn" href="{{ root }}index.html">На головну {{ m.icon('arrow') }}</a><a class="btn btn--ghost-light" href="{{ root }}kvartyry.html">Вибір квартир</a></div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+{{ m.page_hero('Хід', 'Щомісячні звіти з будівельного майданчика: що зроблено в кожному будинку та секції. Будинок №1 введено в експлуатацію та присвоєно поштову адресу.', [('Хід будівництва', None)], 'complex-street', 'будівництва') }}
+
+<section class="section section--navy on-dark section--tight">
+  <div class="container">
+    <div class="section-head reveal" style="margin-bottom:36px">
+      <span class="eyebrow">Стан на {{ months[0].title|lower }}</span>
+    </div>
+    {% include "partials/houses.html" %}
+  </div>
+</section>
+
+<section class="section section--sand">
+  <div class="container">
+    <div class="timeline" data-accordion>
+      {% for mo in months %}
+      <article class="month reveal" id="m{{ loop.index0 }}">
+        <button class="month__head" type="button" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="mb{{ loop.index0 }}">
+          <h3>{{ mo.title }}</h3>
+          <span class="meta">{% if hb.get(loop.index0|string) %}<span>{{ hb[loop.index0|string]|length }} фото</span>{% endif %}<i aria-hidden="true"></i></span>
+        </button>
+        <div class="month__body" id="mb{{ loop.index0 }}"><div>
+          <div class="month__content"{% if not hb.get(loop.index0|string) %} style="grid-template-columns:1fr"{% endif %}>
+            <div class="prose">{{ mo.html|safe }}</div>
+            {% set photos = hb.get(loop.index0|string) %}
+            {% if photos %}
+            <div class="gallery">
+              {% set first = loop.first %}{% set mi = loop.index0 %}{% set total = photos|length %}
+              {% for p in photos %}
+              {% if loop.index <= 8 or total == 9 %}
+              <a href="{{ root }}assets/img/hb/{{ p.full }}" data-lightbox="hb{{ mi }}">{% if first %}<img src="{{ root }}assets/img/hb/{{ p.thumb }}"{% else %}<img data-src="{{ root }}assets/img/hb/{{ p.thumb }}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="{% endif %} alt="{{ mo.title }}: фото з будмайданчика {{ loop.index }}" width="480" height="{{ (480 * p.h / p.w)|int }}" loading="lazy" decoding="async"></a>
+              {% elif loop.index == 9 %}
+              <a class="gallery__more" href="{{ root }}assets/img/hb/{{ p.full }}" data-lightbox="hb{{ mi }}" data-alt="{{ mo.title }}: фото з будмайданчика {{ loop.index }}" aria-label="Переглянути ще {{ total - 8 }} фото">+{{ total - 8 }}</a>
+              {% else %}
+              <a href="{{ root }}assets/img/hb/{{ p.full }}" data-lightbox="hb{{ mi }}" data-alt="{{ mo.title }}: фото з будмайданчика {{ loop.index }}" hidden></a>
+              {% endif %}
+              {% endfor %}
+            </div>
+            {% endif %}
+          </div>
+        </div></div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{{ m.contact_section('Запишіться на огляд комплексу', 'Покажемо готовий будинок №1, квартири та хід робіт на майданчику. Залиште контакти — узгодимо зручний час візиту.', uid='cfb') }}
+{% endblock %}

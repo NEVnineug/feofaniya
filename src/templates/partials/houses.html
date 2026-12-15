@@ -1,0 +1,9 @@
+<div class="houses">
+  {% for h in houses %}
+  <article class="house reveal{% if loop.index0 % 3 == 1 %} reveal-d1{% elif loop.index0 % 3 == 2 %} reveal-d2{% endif %}">
+    <div class="house__no"><span>Будинок</span><b>№{{ h.no }}</b></div>
+    <span class="house__status{% if h.done %} is-done{% endif %}">{% if h.done %}{{ m.icon('check') }}{% endif %}{{ h.status }}</span>
+    <p>{{ h.text }}</p>
+  </article>
+  {% endfor %}
+</div>

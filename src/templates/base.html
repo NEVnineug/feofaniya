@@ -1,0 +1,143 @@
+{%- import "macros.html" as m with context -%}
+<!DOCTYPE html>
+<html lang="uk" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.path }}">
+<meta name="theme-color" content="#112d43">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:site_name" content="ЖК Феофанія City">
+<meta property="og:title" content="{{ page.og_title or page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.path }}">
+<meta property="og:image" content="{{ site.url }}assets/img/{{ page.og_image or 'hero-1280.webp' }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ root }}assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="{{ root }}assets/img/apple-touch-icon.png">
+<link rel="manifest" href="{{ root }}site.webmanifest">
+<link rel="preload" href="{{ root }}assets/fonts/RobotoCondensed-normal-cyrillic-6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ root }}assets/fonts/Roboto-normal-cyrillic-3.woff2" as="font" type="font/woff2" crossorigin>
+{% block preload %}{% endblock %}
+<link rel="stylesheet" href="{{ root }}assets/css/site.min.css?v={{ site.version }}">
+<script>window.FEO_CONFIG={endpoint:"/applications/_ajax/call_back.php",prodHosts:["ksm-feofaniya.city","www.ksm-feofaniya.city"],ga:"G-XD1KQXXQ6W",gtm:"GTM-PXP4JMRL"};</script>
+{% block schema %}{% endblock %}
+</head>
+<body class="page-{{ page.id }}">
+<a class="skip-link" href="#main">Перейти до змісту</a>
+{{ m.sprite() }}
+
+<header class="header{% if page.light_header %} header--light{% endif %}">
+  <div class="container header__inner">
+    <a class="logo" href="{{ root }}index.html" aria-label="ЖК Феофанія City — на головну">
+      <img src="{{ root }}assets/img/logo-feofaniya.webp" width="369" height="168" alt="Феофанія City">
+    </a>
+    <nav class="nav" aria-label="Головне меню">
+      <ul class="nav__list" role="list">
+        {% for item in nav %}
+        <li><a class="nav__link" href="{{ root }}{{ item.href }}"{% if item.id == page.nav %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <div class="header__actions">
+      <a class="header__phone" href="tel:{{ site.phone_tel }}">{{ site.phone }}<small>Відділ продажу · щодня</small></a>
+      <a class="header__phone-icon" href="tel:{{ site.phone_tel }}" aria-label="Зателефонувати {{ site.phone }}">{{ m.icon('phone') }}</a>
+      <button class="btn btn--sm header__cta" type="button" data-modal="quiz">Підібрати квартиру</button>
+      <button class="burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="drawer"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <ul class="drawer__list" role="list">
+    {% for item in nav %}
+    <li><a href="{{ root }}{{ item.href }}"{% if item.id == page.nav %} aria-current="page"{% endif %}>{{ item.label }} {{ m.icon('arrow') }}</a></li>
+    {% endfor %}
+  </ul>
+  <button class="btn btn--block" type="button" data-modal="quiz">Підібрати квартиру</button>
+  <div class="drawer__meta">
+    <a href="tel:{{ site.phone_tel }}">{{ site.phone }}</a>
+    <span>{{ site.sales_address }}</span>
+    <span>Пн–Пт 9:00–18:00 · Сб–Нд 10:00–17:00</span>
+  </div>
+</div>
+
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="logo" href="{{ root }}index.html" aria-label="На головну"><img src="{{ root }}assets/img/logo-feofaniya.webp" width="369" height="168" alt="Феофанія City" loading="lazy"></a>
+        <p>Житловий комплекс у Голосіївському районі Києва, в центрі паркової Феофанії. Девелопер — KSM-GROUP.</p>
+        <div class="socials">
+          <a href="{{ site.instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{{ m.icon('instagram') }}</a>
+          <a href="{{ site.facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{{ m.icon('facebook') }}</a>
+        </div>
+      </div>
+      <div>
+        <h3>Комплекс</h3>
+        <ul>
+          <li><a href="{{ root }}index.html#about">Про комплекс</a></li>
+          <li><a href="{{ root }}index.html#advantages">Переваги</a></li>
+          <li><a href="{{ root }}index.html#location">Розташування</a></li>
+          <li><a href="{{ root }}index.html#developer">Девелопер</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Покупцю</h3>
+        <ul>
+          <li><a href="{{ root }}kvartyry.html">Вибір квартир</a></li>
+          <li><a href="{{ root }}umovy.html">Умови придбання</a></li>
+          <li><a href="{{ root }}umovy.html#eoselia">єОселя</a></li>
+          <li><a href="{{ root }}umovy.html#calculator">Калькулятор розстрочки</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Інформація</h3>
+        <ul>
+          <li><a href="{{ root }}budivnytstvo.html">Хід будівництва</a></li>
+          <li><a href="{{ root }}novyny.html">Новини</a></li>
+          <li><a href="{{ root }}kontakty.html">Контакти</a></li>
+          <li><a href="{{ root }}cookies.html">Політика cookies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Відділ продажу</h3>
+        <a class="footer__phone" href="tel:{{ site.phone_tel }}">{{ site.phone }}</a>
+        <ul style="margin-top:12px">
+          <li><a href="tel:{{ site.phone2_tel }}">{{ site.phone2 }}</a></li>
+          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          <li>{{ site.sales_address }}</li>
+          <li>Пн–Пт 9:00–18:00<br>Сб–Нд 10:00–17:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span data-year-now>2026</span> ЖК «Феофанія City». Девелопер <a href="https://ksm-group.ua/" target="_blank" rel="noopener">KSM-GROUP</a>.</span>
+      <span>Інформація на сайті не є публічною офертою. Актуальні ціни та наявність уточнюйте у відділі продажу.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta" aria-label="Швидкі дії">
+  <a class="btn btn--ghost" href="tel:{{ site.phone_tel }}">{{ m.icon('phone') }} Дзвінок</a>
+  <button class="btn" type="button" data-modal="quiz">Підібрати квартиру</button>
+</div>
+
+{{ m.lead_modal() }}
+{{ m.quiz_modal() }}
+
+<div class="cookie" role="region" aria-label="Повідомлення про cookies">
+  <p>Ми використовуємо cookie-файли для зручності користування сайтом. <a href="{{ root }}cookies.html">Детальніше</a></p>
+  <button class="btn btn--navy btn--sm" type="button">Ок</button>
+</div>
+
+<script src="{{ root }}assets/js/site.min.js?v={{ site.version }}" defer></script>
+</body>
+</html>

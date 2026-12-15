@@ -1,0 +1,6 @@
+<a class="news-card reveal" href="{{ root }}novyny/{{ n.id }}.html" data-year="{{ n.date[-4:] }}">
+  <div class="news-card__img">{% if n.img %}<img src="{{ root }}assets/img/news/{{ n.img.f }}" alt="{{ n.title }}" width="{{ n.img.w }}" height="{{ n.img.h }}" loading="lazy" decoding="async">{% endif %}</div>
+  <time datetime="{{ n.iso }}">{{ n.date }}</time>
+  <h3>{{ n.title }}</h3>
+  <p>{{ n.anons }}</p>
+</a>

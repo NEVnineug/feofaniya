@@ -1,0 +1,154 @@
+{% macro icon(name, cls='') -%}
+<svg class="i-{{ name }} {{ cls }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"></use></svg>
+{%- endmacro %}
+
+{% macro sprite() -%}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-arrow-ne" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5h3.2l1.6 4.2-2.2 1.4a11 11 0 0 0 5.3 5.3l1.4-2.2 4.2 1.6V17a2.5 2.5 0 0 1-2.5 2.5A15.5 15.5 0 0 1 2.5 6 2.5 2.5 0 0 1 5 3.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5h15a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18V6A1.5 1.5 0 0 1 5 4.5h11" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 12h5v4h-5a2 2 0 0 1 0-4z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 13.5h2M14 13.5h2M8 16.5h2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5.5h4V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.5L12 4l9 5.5M4.5 20h15M6 11v6.5M10 11v6.5M14 11v6.5M18 11v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.7l.4-3.2h-3.1V8.3c0-.9.3-1.6 1.6-1.6h1.7V3.9a22 22 0 0 0-2.5-.1c-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4v3.2h2.8V21" fill="currentColor"/></symbol>
+</svg>
+{%- endmacro %}
+
+{# responsive picture from manifest key #}
+{% macro pic(key, alt, sizes='100vw', cls='', eager=False, attrs='') -%}
+{%- set items = manifest[key] -%}
+{%- if items|length > 1 -%}
+<img{% if cls %} class="{{ cls }}"{% endif %} src="{{ root }}assets/img/{{ items[1][0] if items|length > 1 else items[0][0] }}" srcset="{% for it in items|reverse %}{{ root }}assets/img/{{ it[0] }} {{ it[1] }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ sizes }}" width="{{ items[0][1] }}" height="{{ items[0][2] }}" alt="{{ alt }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %} {{ attrs|safe }}>
+{%- else -%}
+<img{% if cls %} class="{{ cls }}"{% endif %} src="{{ root }}assets/img/{{ items[0][0] }}" width="{{ items[0][1] }}" height="{{ items[0][2] }}" alt="{{ alt }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %} {{ attrs|safe }}>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro src(key, i=1) -%}{{ root }}assets/img/{{ manifest[key][i if manifest[key]|length > i else 0][0] }}{%- endmacro %}
+
+{% macro lead_form(kind, subject, button='Отримати консультацію', dark=False, uid='f', email=False) -%}
+<div class="form-wrap">
+  <form class="form" data-lead="{{ kind }}" action="#" method="post">
+    <input type="hidden" name="subject" value="{{ subject }}">
+    <div class="field">
+      <input id="{{ uid }}-name" name="name" type="text" autocomplete="name" placeholder=" " required>
+      <label for="{{ uid }}-name">Ваше ім’я</label>
+      <div class="field__error">Вкажіть, будь ласка, ім’я</div>
+    </div>
+    <div class="field">
+      <input id="{{ uid }}-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required>
+      <label for="{{ uid }}-tel">Телефон</label>
+      <div class="field__error">Вкажіть номер у форматі +38 (0XX) XXX-XX-XX</div>
+    </div>
+    {% if email %}
+    <div class="field">
+      <input id="{{ uid }}-email" name="email" type="email" autocomplete="email" placeholder=" ">
+      <label for="{{ uid }}-email">Email (необов’язково)</label>
+    </div>
+    {% endif %}
+    <div class="form-error" role="alert">Не вдалося надіслати заявку. Спробуйте ще раз або зателефонуйте: <a href="tel:{{ site.phone_tel }}">{{ site.phone }}</a></div>
+    <button class="btn btn--block" type="submit">{{ button }} {{ icon('arrow') }}</button>
+    <p class="form__consent">Натискаючи кнопку, ви погоджуєтесь з <a href="{{ root }}cookies.html">умовами обробки персональних даних</a>.</p>
+  </form>
+  <div class="form-success" role="status" aria-live="polite">
+    <div class="form-success__icon">{{ icon('check') }}</div>
+    <h3>Дякуємо за заявку!</h3>
+    <p>Менеджер відділу продажу зателефонує вам найближчим часом.</p>
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro lead_modal() -%}
+<div class="modal" id="lead" aria-hidden="true">
+  <div class="modal__overlay" data-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="lead-title">
+    <button class="modal__close" type="button" data-close aria-label="Закрити">{{ icon('close') }}</button>
+    <h2 class="modal__title" id="lead-title" data-modal-title data-default="Отримати консультацію">Отримати консультацію</h2>
+    <p class="modal__text" data-modal-text data-default="Залиште номер телефону — менеджер відділу продажу зв’яжеться з вами та відповість на всі запитання.">Залиште номер телефону — менеджер відділу продажу зв’яжеться з вами та відповість на всі запитання.</p>
+    {{ lead_form('modal', 'Консультація', 'Надіслати заявку', uid='lm') }}
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro quiz_modal() -%}
+<div class="modal" id="quiz" aria-hidden="true" data-quiz>
+  <div class="modal__overlay" data-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+    <button class="modal__close" type="button" data-close aria-label="Закрити">{{ icon('close') }}</button>
+    <h2 class="modal__title" id="quiz-title">Підберемо 3–4 варіанти квартир за 15 хвилин</h2>
+    <p class="modal__text">Дайте відповідь на 2 запитання — і менеджер надішле варіанти з найвигіднішими умовами придбання.</p>
+    <div class="quiz__progress" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="quiz__step">
+      <fieldset style="border:0;padding:0;margin:0">
+        <legend class="quiz__q">Яку квартиру шукаєте?</legend>
+        <div class="chips">
+          {% for v in ['Смарт', '1-кімнатна', '2-кімнатна', 'Дворівнева', 'Ще не визначився'] %}
+          <label class="chip"><input type="radio" name="q_rooms" value="{{ v }}" data-label="Квартира"><span>{{ v }}</span></label>
+          {% endfor %}
+        </div>
+      </fieldset>
+    </div>
+    <div class="quiz__step">
+      <fieldset style="border:0;padding:0;margin:0">
+        <legend class="quiz__q">Як плануєте оплату?</legend>
+        <div class="chips">
+          {% for v in ['100% оплата', 'Розстрочка від забудовника', 'єОселя', 'Кредит', 'Потрібна консультація'] %}
+          <label class="chip"><input type="radio" name="q_pay" value="{{ v }}" data-label="Оплата"><span>{{ v }}</span></label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <div class="quiz__nav"><button class="link-arrow" type="button" data-quiz-back>← Назад</button></div>
+    </div>
+    <div class="quiz__step">
+      <p class="quiz__q">Куди надіслати добірку?</p>
+      {{ lead_form('quiz', 'Підбір квартири (квіз)', 'Отримати добірку', uid='qz') }}
+      <div class="quiz__nav"><button class="link-arrow" type="button" data-quiz-back>← Назад</button></div>
+    </div>
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro page_hero(title, lead='', crumbs=[], bg=None, accent='') -%}
+<section class="page-hero">
+  {% if bg %}<div class="page-hero__bg">{{ pic(bg, '', eager=True) }}</div>{% endif %}
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+      <a href="{{ root }}index.html">Головна</a>
+      {% for c in crumbs %}<span aria-hidden="true">/</span>{% if c[1] %}<a href="{{ root }}{{ c[1] }}">{{ c[0] }}</a>{% else %}<span aria-current="page">{{ c[0] }}</span>{% endif %}{% endfor %}
+    </nav>
+    <h1 class="h1">{{ title }}{% if accent %} <span class="accent">{{ accent }}</span>{% endif %}</h1>
+    {% if lead %}<p class="page-hero__lead">{{ lead }}</p>{% endif %}
+  </div>
+</section>
+{%- endmacro %}
+
+{% macro contact_section(title='За 15 хвилин підберемо 3–4 варіанти квартир', text='з найвигіднішими умовами придбання. Залиште контакти — менеджер зателефонує та запросить на зустріч у відділ продажу або на огляд комплексу.', uid='cf') -%}
+<section class="section section--navy-deep contact on-dark" id="contacts">
+  <div class="contact__bg">{{ pic('complex-street', '', sizes='100vw') }}</div>
+  <div class="container contact__grid">
+    <div class="reveal">
+      <span class="eyebrow">Контакти</span>
+      <h2 class="h2" style="margin-top:20px">Заплануйте <span class="accent">візит</span></h2>
+      <div class="contact__info">
+        <div class="contact__row"><span class="contact__icon">{{ icon('phone') }}</span><div><small>Телефон</small><a href="tel:{{ site.phone_tel }}">{{ site.phone }}</a><br><a href="tel:{{ site.phone2_tel }}">{{ site.phone2 }}</a></div></div>
+        <div class="contact__row"><span class="contact__icon">{{ icon('home') }}</span><div><small>Центральний відділ продажу</small><p>{{ site.sales_address }}</p></div></div>
+        <div class="contact__row"><span class="contact__icon">{{ icon('pin') }}</span><div><small>Адреса комплексу</small><p><a href="{{ site.maps_link }}" target="_blank" rel="noopener">{{ site.address }}</a></p></div></div>
+        <div class="contact__row"><span class="contact__icon">{{ icon('clock') }}</span><div><small>Графік роботи</small><p>Пн–Пт: 9:00–18:00<br>Сб–Нд: 10:00–17:00</p></div></div>
+      </div>
+    </div>
+    <div class="form-card reveal reveal-d1">
+      <h3 class="form-card__title">{{ title }}</h3>
+      <p class="form-card__text">{{ text }}</p>
+      {{ lead_form('contacts', 'Підбір квартири (форма контактів)', 'Підібрати квартиру', uid=uid) }}
+    </div>
+  </div>
+</section>
+{%- endmacro %}

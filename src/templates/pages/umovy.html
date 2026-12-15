@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+{{ m.page_hero('Умови', 'Гарантовано високий рівень будівництва та функціональні архітектурні рішення поєднуються з комфортною вартістю квадратного метра. Оберіть зручний спосіб оплати.', [('Умови придбання', None)], 'tower-street', 'придбання') }}
+
+<section class="section section--sand">
+  <div class="container cond-grid">
+    <div>
+      <div class="cond-block reveal">
+        <span class="eyebrow">Повна оплата</span>
+        <h2 class="h3" style="margin-top:16px">Придбання квартири при 100% оплаті</h2>
+        <div class="plans">
+          <div class="plan-row"><div class="plan-row__badge">100%<small>оплата</small></div><div><h4>Повна оплата</h4><p>Купівля квартири за найвигіднішою ціною.</p></div></div>
+          <div class="plan-row"><div class="plan-row__badge">50/50<small>або 70/30</small></div><div><h4>Програма підтримки інвестора*</h4><p>50/50 або 70/30 до 6 місяців без відсотків за ціною 100% оплати.</p></div></div>
+        </div>
+      </div>
+
+      <div class="cond-block reveal" id="installment">
+        <span class="eyebrow">Розстрочка від забудовника</span>
+        <h2 class="h3" style="margin-top:16px">Придбання квартири у розстрочку</h2>
+        <div class="plans">
+          <div class="plan-row"><div class="plan-row__badge">12<small>місяців</small></div><div><h4>Програма розстрочки «12»*</h4><p>За умови оплати 50% від вартості квартири залишок сплачується протягом 12 місяців <b>за ціною 100% оплати</b>.</p></div></div>
+          <div class="plan-row"><div class="plan-row__badge">18<small>місяців</small></div><div><h4>Програма розстрочки «18»** <span class="flag">акція</span></h4><p>За умови оплати 70% від вартості квартири залишок сплачується протягом 18 місяців <b>за ціною 100% оплати</b>.</p></div></div>
+          <div class="plan-row"><div class="plan-row__badge">18<small>місяців</small></div><div><h4>Програма розстрочки «18»*</h4><p>За умови оплати 50% від вартості квартири залишок сплачується протягом 18 місяців за ціною розстрочки.</p></div></div>
+          <div class="plan-row"><div class="plan-row__badge">24<small>місяці</small></div><div><h4>Програма розстрочки «24»*</h4><p>За умови оплати 50% від вартості квартири залишок сплачується протягом 24 місяців за ціною розстрочки.</p></div></div>
+        </div>
+        <p class="note">Індивідуальний підхід до кожного покупця! ** — акція.</p>
+      </div>
+
+      <div class="cond-block reveal" id="eoselia">
+        <span class="eyebrow">Іпотека</span>
+        <h2 class="h3" style="margin-top:16px">Державна іпотечна програма єОселя</h2>
+        <div class="plan-row" style="grid-template-columns:auto 1fr">
+          <img src="{{ root }}assets/img/eoselia.webp" alt="Учасник програми єОселя" width="180" height="50" loading="lazy" style="width:180px">
+          <div><p>Будинок №1 акредитовано для участі в державній програмі іпотечного кредитування «єОселя» від будь-якого банку. Кредитують ПРИВАТ, ОЩАДБАНК, SENSE BANK та інші.</p></div>
+        </div>
+        <div class="pay" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px">
+          <div class="pay__item"><p class="pay__big">20 <small>років</small></p><p>Строк кредиту</p></div>
+          <div class="pay__item"><p class="pay__big">3% <small>та</small> 7%</p><p>Ставка</p></div>
+          <div class="pay__item"><p class="pay__big">від 20%</p><p>Перший внесок</p></div>
+        </div>
+      </div>
+
+      <div class="cond-block reveal" id="credit">
+        <span class="eyebrow">Кредитування</span>
+        <h2 class="h3" style="margin-top:16px">Кредит від OTP банку</h2>
+        <div class="plan-row"><div class="plan-row__badge">до 7<small>років</small></div><div><h4>Кредит від OTP банку</h4><p>Кредит до 7 років на ексклюзивних умовах.</p></div></div>
+      </div>
+
+      <div class="cond-block reveal">
+        <span class="eyebrow">Юридичні умови</span>
+        <h2 class="h3" style="margin-top:16px">Як оформлюється купівля</h2>
+        <div class="prose"><p>Продаж квартир здійснюється за Договором переуступки прав учасника фонду фінансування будівництва, створеного ТОВ «ФК СІСТЕМІНВЕСТ».</p>
+        <p>Дізнатися більше про процес придбання житла в ЖК «Феофанія City» ви можете у відділі продажу за телефоном <a href="tel:{{ site.phone_tel }}">{{ site.phone }}</a> або електронною поштою <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p></div>
+      </div>
+    </div>
+
+    <aside class="side-card" id="calculator">
+      <div class="calc" data-calc>
+        <span class="eyebrow">Калькулятор</span>
+        <h2 class="h3" style="margin-top:14px">Розрахуйте розстрочку</h2>
+        <div class="calc__row">
+          <label for="calc-price">Вартість квартири, грн</label>
+          <input id="calc-price" name="price" type="text" inputmode="numeric" value="2 560 000" autocomplete="off">
+        </div>
+        <div class="calc__row">
+          <span style="font-size:14px;color:rgba(255,255,255,.7)" id="calc-plan-label">Програма</span>
+          <div class="seg" role="radiogroup" aria-labelledby="calc-plan-label">
+            <label><input type="radio" name="plan" value="«12»: 50% + 12 міс." data-first="0.5" data-months="12" checked><span><b>«12»</b>50% + 12 міс.</span></label>
+            <label><input type="radio" name="plan" value="«18»: 70% + 18 міс." data-first="0.7" data-months="18"><span><b>«18»</b>70% + 18 міс.</span></label>
+            <label><input type="radio" name="plan" value="«18»: 50% + 18 міс." data-first="0.5" data-months="18"><span><b>«18»</b>50% + 18 міс.</span></label>
+            <label><input type="radio" name="plan" value="«24»: 50% + 24 міс." data-first="0.5" data-months="24"><span><b>«24»</b>50% + 24 міс.</span></label>
+          </div>
+        </div>
+        <div class="calc__result" aria-live="polite">
+          <div><span>Перший внесок</span><b data-out="down">—</b></div>
+          <div><span>Залишок</span><b data-out="rest">—</b></div>
+          <div class="is-main"><span>Щомісяця, <span data-out="months">12</span> міс.</span><b data-out="monthly">—</b></div>
+        </div>
+        <button class="btn btn--block" type="button" style="margin-top:24px" data-modal="lead" data-calc-lead data-title="Отримати точний розрахунок" data-text="Менеджер розрахує вартість обраної квартири за програмою розстрочки та зафіксує умови." data-subject="Розрахунок розстрочки">Отримати точний розрахунок</button>
+        <p class="calc__hint">Розрахунок орієнтовний: рівні платежі без урахування можливої різниці між ціною 100% оплати та ціною розстрочки. Точну вартість уточнюйте у відділі продажу.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--sand section--tight" style="padding-top:0">
+  <div class="container">
+    <h2 class="h3 reveal" style="margin-bottom:44px">Від заявки до ключів</h2>
+    <div class="steps reveal">
+      <div class="step"><h4>Заявка</h4><p>Залиште номер на сайті або зателефонуйте: {{ site.phone }}.</p></div>
+      <div class="step"><h4>Підбір</h4><p>За 15 хвилин підберемо 3–4 варіанти квартир з найвигіднішими умовами.</p></div>
+      <div class="step"><h4>Умови оплати</h4><p>100% оплата, розстрочка від забудовника, єОселя або кредит.</p></div>
+      <div class="step"><h4>Договір</h4><p>Оформлення в центральному відділі продажу: {{ site.sales_address }}.</p></div>
+    </div>
+  </div>
+</section>
+
+{{ m.contact_section(uid='cfu') }}
+{% endblock %}

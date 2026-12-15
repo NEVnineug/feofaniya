@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block schema %}<script type="application/ld+json">{{ schema|safe }}</script>{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+      <a href="{{ root }}index.html">Головна</a><span aria-hidden="true">/</span><a href="{{ root }}novyny.html">Новини</a><span aria-hidden="true">/</span><span aria-current="page">{{ n.date }}</span>
+    </nav>
+    <time class="eyebrow" datetime="{{ n.iso }}">{{ n.date }}</time>
+    <h1 class="h1" style="margin-top:18px;max-width:22ch">{{ n.title }}</h1>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="container article">
+    <article>
+      {% if n.img %}<div class="article__img"><img src="{{ root }}assets/img/news/{{ n.img.f }}" alt="{{ n.title }}" width="{{ n.img.w }}" height="{{ n.img.h }}" fetchpriority="high"></div>{% endif %}
+      <div class="prose">{{ n.body|safe }}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:40px">
+        <a class="btn btn--ghost" href="{{ root }}novyny.html">← До списку новин</a>
+        {% if next %}<a class="btn btn--ghost" href="{{ root }}novyny/{{ next.id }}.html">Попередня новина</a>{% endif %}
+      </div>
+    </article>
+    <aside class="side-card">
+      <div class="form-card" style="background:var(--sand);box-shadow:none">
+        <h2 class="form-card__title">Отримайте консультацію</h2>
+        <p class="form-card__text">Розповімо про актуальні акції, наявність квартир та умови оплати.</p>
+        {{ m.lead_form('article', 'Консультація (новина: ' ~ n.title ~ ')', 'Отримати консультацію', uid='af') }}
+      </div>
+      <div style="margin-top:32px">
+        <p class="eyebrow" style="margin-bottom:18px">Інші новини</p>
+        <div style="display:grid;gap:18px">
+          {% for o in others %}
+          <a href="{{ root }}novyny/{{ o.id }}.html" style="display:grid;gap:4px;padding-bottom:16px;border-bottom:1px solid var(--line)">
+            <time class="small" style="color:var(--bronze-ink)" datetime="{{ o.iso }}">{{ o.date }}</time>
+            <span class="h4">{{ o.title }}</span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

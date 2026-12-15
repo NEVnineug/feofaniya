@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+{{ m.page_hero('Новини', 'Акції, старт продажу, звіти з будівництва та життя комплексу.', [('Новини', None)], 'promenade', 'комплексу') }}
+<section class="section section--sand">
+  <div class="container">
+    <div class="filter year-filter" data-year-filter role="group" aria-label="Фільтр за роком">
+      <button type="button" data-value="all" aria-pressed="true">Усі</button>
+      {% for y in years %}<button type="button" data-value="{{ y }}" aria-pressed="false">{{ y }}</button>{% endfor %}
+    </div>
+    <div class="news-grid" data-news-list data-page="12">
+      {% for n in news %}{% include "partials/news_card.html" %}{% endfor %}
+    </div>
+    <div style="text-align:center;margin-top:56px"><button class="btn btn--ghost" type="button" data-news-more>Показати ще новини</button></div>
+  </div>
+</section>
+{{ m.contact_section(uid='cfn') }}
+{% endblock %}

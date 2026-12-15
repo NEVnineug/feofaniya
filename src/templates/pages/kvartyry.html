@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+{{ m.page_hero('Вибір', 'Від смартів до статусних дворівневих квартир площею 120 м² з панорамними терасами. Оберіть планування — менеджер повідомить актуальну ціну та наявність.', [('Вибір квартир', None)], 'houses-front', 'квартир') }}
+
+<section class="section section--sand">
+  <div class="container">
+    {% set flats_uid = 'k' %}
+    {% include "partials/flats.html" %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split reveal">
+      <div>
+        <span class="eyebrow">Будинки комплексу</span>
+        <h2 class="h2" style="margin-top:20px">Готові та <span class="accent">будинки, що будуються</span></h2>
+      </div>
+      <p class="lead">Квартири продаються в будинках №1, 2, 3 та 7. Будинок №1 введено в експлуатацію — тут можна купити готову квартиру з документами за програмою єОселя.</p>
+    </div>
+    <div class="section--navy on-dark houses-box" style="border-radius:var(--radius-lg);padding:clamp(20px,3vw,32px)">
+      {% include "partials/houses.html" %}
+    </div>
+    <p class="note">Стан робіт — за звітом з будівельного майданчика за {{ months[0].title|lower }}. <a href="{{ root }}budivnytstvo.html" style="text-decoration:underline">Усі звіти</a></p>
+  </div>
+</section>
+
+<section class="section section--sand" aria-labelledby="pick-title">
+  <div class="container concept">
+    <div class="concept__media reveal">
+      <div class="img-main">{{ m.pic('chooser', 'Будинки ЖК Феофанія City', sizes='(max-width:1080px) 100vw, 55vw') }}</div>
+    </div>
+    <div class="reveal reveal-d1">
+      <span class="eyebrow">Індивідуальний підбір</span>
+      <h2 class="h2" id="pick-title" style="margin:20px 0 18px">Підберемо квартиру <span class="accent">під ваші параметри</span></h2>
+      <p class="lead" style="margin-bottom:28px">Вкажіть кількість кімнат, бажаний поверх чи будинок — і за 15 хвилин отримаєте 3–4 варіанти з найвигіднішими умовами придбання.</p>
+      <div class="form-card" style="box-shadow:none" data-lead-scope>
+        <div class="chips" style="margin-bottom:16px" role="group" aria-label="Кількість кімнат">
+          {% for v in ['Смарт','1-кімнатна','2-кімнатна','Дворівнева'] %}<label class="chip"><input type="radio" name="pick_rooms" value="{{ v }}" data-label="Квартира"><span>{{ v }}</span></label>{% endfor %}
+        </div>
+        <div class="chips" style="margin-bottom:20px" role="group" aria-label="Будинок">
+          {% for v in ['Будинок №1 (готовий)','Будинок №2','Будинок №3','Будинок №7'] %}<label class="chip"><input type="radio" name="pick_house" value="{{ v }}" data-label="Будинок"><span>{{ v }}</span></label>{% endfor %}
+        </div>
+        <div class="pick-scope">{{ m.lead_form('picker', 'Підбір квартири (сторінка квартир)', 'Отримати підбірку', uid='pk') }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ m.contact_section(uid='cfk') }}
+{% endblock %}
