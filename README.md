@@ -31,6 +31,8 @@ python3 src/build.py
 - `assets/css/main.css`, `assets/js/main.js` — вихідні файли. Збірка мінімізує їх у `site.min.css` / `site.min.js` через `npx esbuild`; якщо esbuild недоступний, файли просто копіюються.
 - Змінні середовища: `SITE_URL` (canonical, sitemap; типово `https://ksm-feofaniya.city/`) і `BASE_PATH` (корінь для сторінки 404; типово `/`).
 
+Превʼю на GitHub Pages збирає `.github/workflows/static.yml` після кожного пушу в гілку. Сайт працює з підшляху `/<repo>/`, тому workflow перед публікацією перерендерює лише `404.html`: `BASE_PATH=/<repo>/ python src/build.py --only-404`. Решта сторінок використовує відносні посилання й працює без змін.
+
 Локальний перегляд:
 
 ```bash

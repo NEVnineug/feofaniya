@@ -2,10 +2,11 @@
 """Static site generator for ЖК «Феофанія City».
 
 Usage:  python3 src/build.py            (outputs HTML into the repository root)
+        python3 src/build.py --only-404 (re-renders 404.html only, e.g. for a sub-path deploy)
 Env:    SITE_URL   absolute site URL used for canonical/OG/sitemap (default https://ksm-feofaniya.city/)
         BASE_PATH  absolute path prefix used only by 404.html (default /)
 """
-import json, os, re, html, datetime, shutil, subprocess
+import json, os, re, html, datetime, shutil, subprocess, sys
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -13,6 +14,7 @@ OUT = os.path.dirname(HERE)
 DATA = os.path.join(HERE, 'data')
 SITE_URL = os.environ.get('SITE_URL', 'https://ksm-feofaniya.city/')
 BASE_PATH = os.environ.get('BASE_PATH', '/')
+ONLY_404 = '--only-404' in sys.argv
 
 content = json.load(open(os.path.join(DATA, 'content.json'), encoding='utf-8'))
 manifest = json.load(open(os.path.join(DATA, 'manifest.json'), encoding='utf-8'))
@@ -90,17 +92,20 @@ faq = [
 ]
 
 # ---- assets: concatenate + minify (esbuild via npx when available) ----
-A = os.path.join(OUT, 'assets')
-css_src = open(os.path.join(A, 'css/fonts.css'), encoding='utf-8').read() + '\n' + open(os.path.join(A, 'css/main.css'), encoding='utf-8').read()
-open(os.path.join(A, 'css/site.css'), 'w', encoding='utf-8').write(css_src)
-def minify(src, dst, loader):
-    try:
-        subprocess.run(['npx', '-y', 'esbuild@0.24', src, '--minify', f'--outfile={dst}', '--log-level=error'] + (['--target=es2017'] if loader == 'js' else []), check=True, timeout=120)
-    except Exception as e:
-        print('esbuild unavailable, copying unminified:', e); shutil.copy(src, dst)
-minify(os.path.join(A, 'css/site.css'), os.path.join(A, 'css/site.min.css'), 'css')
-minify(os.path.join(A, 'js/main.js'), os.path.join(A, 'js/site.min.js'), 'js')
-os.remove(os.path.join(A, 'css/site.css'))
+def build_assets():
+    A = os.path.join(OUT, 'assets')
+    css_src = open(os.path.join(A, 'css/fonts.css'), encoding='utf-8').read() + '\n' + open(os.path.join(A, 'css/main.css'), encoding='utf-8').read()
+    open(os.path.join(A, 'css/site.css'), 'w', encoding='utf-8').write(css_src)
+    def minify(src, dst, loader):
+        try:
+            subprocess.run(['npx', '-y', 'esbuild@0.24', src, '--minify', f'--outfile={dst}', '--log-level=error'] + (['--target=es2017'] if loader == 'js' else []), check=True, timeout=120)
+        except Exception as e:
+            print('esbuild unavailable, copying unminified:', e); shutil.copy(src, dst)
+    minify(os.path.join(A, 'css/site.css'), os.path.join(A, 'css/site.min.css'), 'css')
+    minify(os.path.join(A, 'js/main.js'), os.path.join(A, 'js/site.min.js'), 'js')
+    os.remove(os.path.join(A, 'css/site.css'))
+if not ONLY_404:
+    build_assets()
 
 # ---- news ----
 def iso(d):
@@ -159,6 +164,9 @@ def render(tpl, out, page, root='', **extra):
 
 pages = []
 P = lambda **k: dict(dict(light_header=False, og_image=None, og_title=None), **k)
+render('pages/404.html', '404.html', P(id='404', nav='', path='404.html', title='Сторінку не знайдено — ЖК Феофанія City', description='Сторінку не знайдено.'), root=BASE_PATH)
+if ONLY_404:
+    print('Built 404.html with BASE_PATH', BASE_PATH); sys.exit(0)
 pages.append(render('pages/index.html', 'index.html', P(id='home', nav='', path='', title='ЖК Феофанія City — квартири біля парку Феофанія в Києві від KSM-GROUP',
     description='Квартири в ЖК «Феофанія City» у Голосіївському районі Києва поруч з парком Феофанія. Будинок №1 введено в експлуатацію: готові квартири від 1,8 млн грн, єОселя, розстрочка до 24 місяців.'), schema=org_schema))
 pages.append(render('pages/kvartyry.html', 'kvartyry.html', P(id='flats', nav='flats', path='kvartyry.html', title='Вибір квартир і планування — ЖК Феофанія City',
@@ -173,7 +181,6 @@ pages.append(render('pages/kontakty.html', 'kontakty.html', P(id='contacts', nav
     description='Відділ продажу ЖК «Феофанія City»: м. Київ, вул. Метрологічна, 19а. Телефон (044) 334-45-45. Пн–Пт 9:00–18:00, Сб–Нд 10:00–17:00.')))
 pages.append(render('pages/cookies.html', 'cookies.html', P(id='cookies', nav='', path='cookies.html', title='Політика cookies — ЖК Феофанія City',
     description='Політика використання файлів cookie та обробки персональних даних на сайті ЖК «Феофанія City».')))
-render('pages/404.html', '404.html', P(id='404', nav='', path='404.html', title='Сторінку не знайдено — ЖК Феофанія City', description='Сторінку не знайдено.'), root=BASE_PATH)
 
 for i, n in enumerate(news):
     others = [o for o in news if o['id'] != n['id']][:4]
